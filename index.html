@@ -1,0 +1,1866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Happy Birthday Minnie ❤️</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       ★★★  COUNTDOWN WELCOME SCREEN  ★★★
+       ============================================================ */
+    #countdownScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url('https://i.ibb.co/0RFkpXcm/92d931a4-c7f8-491c-b792-a9f373c930d0.jpg') center/cover no-repeat;
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    #countdownScreen::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 1;
+    }
+
+    #countdownScreen.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .countdown-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+    }
+
+    .countdown-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 0 40px rgba(255, 59, 127, 0.4), 0 0 80px rgba(255, 59, 127, 0.2);
+      letter-spacing: 2px;
+    }
+
+    .countdown-subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 40px;
+      font-weight: 300;
+      letter-spacing: 3px;
+    }
+
+    .countdown-timer-wrapper {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 40px 50px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 60px rgba(255, 59, 127, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: inline-block;
+      min-width: 320px;
+    }
+
+    #countdownDisplay {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(40px, 8vw, 70px);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 30px rgba(255, 59, 127, 0.3), 0 0 60px rgba(255, 59, 127, 0.15);
+      letter-spacing: 4px;
+      line-height: 1.3;
+      min-width: 280px;
+    }
+
+    .countdown-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 4px;
+      margin-top: 15px;
+      text-transform: uppercase;
+    }
+
+    .countdown-loader {
+      margin-top: 30px;
+      width: 200px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .countdown-loader-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff4f9b, #ff6baf);
+      border-radius: 10px;
+      transition: width 1s linear;
+      box-shadow: 0 0 20px rgba(255, 59, 127, 0.3);
+    }
+
+    .countdown-hearts {
+      margin-top: 25px;
+      font-size: 24px;
+      letter-spacing: 8px;
+      opacity: 0.5;
+      animation: heartPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    .countdown-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 59, 127, 0.15);
+      animation: floatParticle 8s ease-in-out infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-30px) scale(1.2); opacity: 0.6; }
+    }
+
+    /* ============================================================
+       ★★★  MAIN WEBSITE  ★★★
+       ============================================================ */
+    #mainWebsite {
+      opacity: 0;
+      transition: opacity 1.5s ease 0.5s;
+    }
+
+    #mainWebsite.visible {
+      opacity: 1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Cinzel', serif;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #2d0a1a, #1a0a14);
+      color: white;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -5;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 20, 100, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 50%, rgba(255, 20, 100, 0.05) 0%, transparent 50%);
+    }
+
+    .page {
+      display: none;
+      width: 90%;
+      max-width: 900px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 35px 28px;
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 60px rgba(255, 20, 100, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      margin: 10px 0;
+      transition: all 0.3s;
+      border: 1px solid rgba(255, 20, 100, 0.1);
+    }
+
+    .page::-webkit-scrollbar { width: 5px; }
+    .page::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 10px; }
+    .page::-webkit-scrollbar-thumb { background: #ff4f9b; border-radius: 10px; }
+
+    .page-active { display: block; animation: fadeIn 0.8s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #welcomePage h2 {
+      font-size: 35px;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    #welcomePage h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 70px;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 30px rgba(255, 20, 100, 0.4), 0 0 60px rgba(255, 20, 100, 0.2);
+    }
+    #welcomePage p {
+      font-size: 20px;
+      line-height: 35px;
+      margin-bottom: 35px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .banner-area {
+      width: 100%;
+      max-width: 750px;
+      margin: 0 auto 25px auto;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(255, 20, 100, 0.2);
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 20, 100, 0.15);
+      transition: all 0.3s;
+      aspect-ratio: 16 / 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      color: rgba(255,255,255,0.3);
+      font-size: 18px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      position: relative;
+      background-size: cover, 40px 40px;
+      background-blend-mode: overlay;
+      cursor: default;
+    }
+    .banner-area:hover {
+      border-color: #ff4f9b;
+      background-color: rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 60px rgba(255, 20, 100, 0.3);
+    }
+    .banner-area img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 28px;
+      background: rgba(0,0,0,0.3);
+    }
+    .banner-placeholder-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.6);
+      padding: 10px 24px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      font-size: 18px;
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.05);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .banner-area .upload-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      font-size: 13px;
+      background: rgba(0,0,0,0.6);
+      padding: 6px 14px;
+      border-radius: 30px;
+      color: rgba(255,255,255,0.3);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      padding: 18px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4f9b, #e03a7f);
+      color: white;
+      transition: 0.4s;
+      box-shadow: 0 0 30px rgba(255, 59, 127, 0.3);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 50px rgba(255, 59, 127, 0.5);
+      background: linear-gradient(135deg, #ff6baf, #ff4f9b);
+    }
+
+    .gift-box {
+      margin: 10px auto 25px;
+      width: 130px;
+      height: 130px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gift-box:hover { transform: scale(1.05); }
+    .gift-lid {
+      width: 100%;
+      height: 30px;
+      background: linear-gradient(135deg, #ff3b7f, #d42a6b);
+      border-radius: 10px 10px 0 0;
+      position: absolute;
+      top: -8px;
+      left: 0;
+      box-shadow: 0 -4px 10px rgba(255, 0, 80, 0.3);
+      z-index: 2;
+    }
+    .gift-lid::after {
+      content: '🎀';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 30px;
+    }
+    .gift-body {
+      width: 100%;
+      height: 110px;
+      background: linear-gradient(145deg, #ff5f9f, #b31b55);
+      border-radius: 0 0 20px 20px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      box-shadow: inset 0 -8px 0 #8a1544;
+    }
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 100%;
+      background: #ff8ab5;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    .birthday-card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      margin: 10px 0 5px;
+      text-shadow: 0 0 30px rgba(255, 59, 127, 0.4);
+      color: #fff;
+    }
+    .birthday-card h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      color: rgba(255, 224, 237, 0.8);
+      letter-spacing: 1px;
+    }
+
+    .letter {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 20px 18px;
+      border-radius: 20px;
+      margin: 15px 0 25px;
+      text-align: left;
+      max-height: 400px;
+      overflow-y: auto;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(252, 228, 236, 0.9);
+      border-left: 4px solid #ff4f9b;
+    }
+    .letter::-webkit-scrollbar { width: 4px; }
+    .letter::-webkit-scrollbar-thumb { background: #ff4f9b; border-radius: 10px; }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255, 20, 100, 0.15);
+      background: rgba(0,0,0,0.3);
+    }
+
+    .carousel-slides {
+      display: flex;
+      transition: transform 0.7s ease-in-out;
+      height: 450px;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.2);
+      font-size: 80px;
+      color: rgba(255,255,255,0.1);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .carousel-slide .slot-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.3);
+      background: rgba(0,0,0,0.6);
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .image-slot {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255,255,255,0.02);
+      border-radius: 12px;
+      border: 2px dashed rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-slot img {
+      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 10px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .carousel-dots span.active {
+      background: #ff4f9b;
+      box-shadow: 0 0 20px rgba(255, 59, 127, 0.4);
+      transform: scale(1.2);
+      border-color: #ff4f9b;
+    }
+
+    .memories-text {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin: 20px 0 15px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(252, 228, 236, 0.9);
+      border-left: 4px solid #ff4f9b;
+      text-align: left;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .memories-text::-webkit-scrollbar { width: 4px; }
+    .memories-text::-webkit-scrollbar-thumb { background: #ff4f9b; border-radius: 10px; }
+
+    .memories-text .editable-text {
+      outline: none;
+      min-height: 60px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: rgba(252, 228, 236, 0.9);
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      resize: vertical;
+    }
+
+    .memories-text .editable-text:focus {
+      border-bottom: 2px solid #ff4f9b;
+    }
+
+    .memories-text .editable-text::placeholder {
+      color: rgba(255,255,255,0.2);
+      font-style: italic;
+    }
+
+    .wish-glow {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      color: #fff;
+      text-shadow: 0 0 30px rgba(255, 59, 127, 0.4), 0 0 60px rgba(255, 59, 127, 0.2);
+      margin: 15px 0;
+    }
+    .wish-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 19px;
+      line-height: 1.9;
+      font-weight: 300;
+      max-width: 500px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.03);
+      padding: 20px;
+      border-radius: 25px;
+      color: rgba(255,255,255,0.85);
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .wish-text::-webkit-scrollbar { width: 4px; }
+    .wish-text::-webkit-scrollbar-thumb { background: #ff4f9b; border-radius: 10px; }
+
+    /* ============================================================
+       ★★★  CAKE STYLES  ★★★
+       ============================================================ */
+    .cake-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0 10px;
+      perspective: 800px;
+      position: relative;
+    }
+
+    .cake {
+      position: relative;
+      width: 220px;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: cakeFloat 4s ease-in-out infinite;
+      padding-bottom: 10px;
+    }
+
+    @keyframes cakeFloat {
+      0%, 100% { transform: translateY(0) rotateX(2deg); }
+      50% { transform: translateY(-12px) rotateX(-2deg); }
+    }
+
+    .plate {
+      width: 240px;
+      height: 12px;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      border-radius: 50%;
+      margin-top: 0px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      order: 5;
+    }
+
+    .cake-layer-bottom {
+      width: 200px;
+      height: 50px;
+      background: #ff69b4;
+      border-radius: 8px 8px 12px 12px;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+      border-bottom: 3px solid #e0559a;
+      order: 4;
+      margin-bottom: -2px;
+      overflow: hidden;
+    }
+
+    .cream-bottom {
+      width: 180px;
+      height: 8px;
+      background: rgba(255, 248, 252, 0.8);
+      border-radius: 10px;
+      margin: -2px 0;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+      order: 3;
+    }
+
+    .cake-layer-middle {
+      width: 170px;
+      height: 45px;
+      background: #ff85c1;
+      border-radius: 8px 8px 4px 4px;
+      position: relative;
+      margin-bottom: -2px;
+      box-shadow: 0 -2px 10px rgba(255, 105, 180, 0.15);
+      border-bottom: 3px solid #e06aaf;
+      order: 2;
+      overflow: hidden;
+    }
+
+    .cream-top {
+      width: 150px;
+      height: 8px;
+      background: rgba(255, 248, 252, 0.8);
+      border-radius: 10px;
+      margin: -2px 0;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+      order: 1;
+    }
+
+    .cake-layer-top {
+      width: 140px;
+      height: 40px;
+      background: #ff4fa3;
+      border-radius: 10px 10px 4px 4px;
+      position: relative;
+      margin-bottom: -2px;
+      box-shadow: 0 -2px 10px rgba(255, 79, 163, 0.2);
+      border-bottom: 3px solid #e03a8a;
+      order: 0;
+      overflow: hidden;
+    }
+
+    .frosting-drip {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .drip {
+      position: absolute;
+      width: 6px;
+      background: #ff69b4;
+      border-radius: 0 0 10px 10px;
+      bottom: -8px;
+    }
+
+    .drip:nth-child(1) { left: 15%; height: 12px; }
+    .drip:nth-child(2) { left: 35%; height: 8px; }
+    .drip:nth-child(3) { left: 55%; height: 14px; }
+    .drip:nth-child(4) { left: 75%; height: 10px; }
+    .drip:nth-child(5) { left: 90%; height: 9px; }
+
+    .sprinkle {
+      position: absolute;
+      width: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: #fff;
+      opacity: 0.5;
+    }
+
+    .cake-layer-bottom .sprinkle:nth-child(6) { top: 20%; left: 20%; transform: rotate(30deg); background: #ffeb3b; }
+    .cake-layer-bottom .sprinkle:nth-child(7) { top: 40%; left: 60%; transform: rotate(-20deg); background: #ff6b6b; }
+    .cake-layer-bottom .sprinkle:nth-child(8) { top: 60%; left: 40%; transform: rotate(45deg); background: #69db7c; }
+    .cake-layer-bottom .sprinkle:nth-child(9) { top: 30%; left: 80%; transform: rotate(-35deg); background: #ffd93d; }
+    .cake-layer-bottom .sprinkle:nth-child(10) { top: 70%; left: 25%; transform: rotate(15deg); background: #ff6b6b; }
+    .cake-layer-bottom .sprinkle:nth-child(11) { top: 50%; left: 85%; transform: rotate(-45deg); background: #69db7c; }
+    .cake-layer-bottom .sprinkle:nth-child(12) { top: 15%; left: 50%; transform: rotate(60deg); background: #fff; }
+    .cake-layer-bottom .sprinkle:nth-child(13) { top: 80%; left: 65%; transform: rotate(-10deg); background: #ffd93d; }
+
+    .cake-layer-middle .sprinkle:nth-child(1) { top: 20%; left: 15%; transform: rotate(40deg); background: #ffeb3b; }
+    .cake-layer-middle .sprinkle:nth-child(2) { top: 50%; left: 45%; transform: rotate(-30deg); background: #ff6b6b; }
+    .cake-layer-middle .sprinkle:nth-child(3) { top: 30%; left: 75%; transform: rotate(25deg); background: #69db7c; }
+    .cake-layer-middle .sprinkle:nth-child(4) { top: 60%; left: 30%; transform: rotate(-15deg); background: #ffd93d; }
+    .cake-layer-middle .sprinkle:nth-child(5) { top: 40%; left: 90%; transform: rotate(50deg); background: #fff; }
+    .cake-layer-middle .sprinkle:nth-child(6) { top: 70%; left: 60%; transform: rotate(-40deg); background: #ff6b6b; }
+
+    .cake-layer-top .sprinkle:nth-child(1) { top: 25%; left: 20%; transform: rotate(35deg); background: #ffeb3b; }
+    .cake-layer-top .sprinkle:nth-child(2) { top: 45%; left: 55%; transform: rotate(-25deg); background: #ff6b6b; }
+    .cake-layer-top .sprinkle:nth-child(3) { top: 35%; left: 80%; transform: rotate(45deg); background: #69db7c; }
+    .cake-layer-top .sprinkle:nth-child(4) { top: 65%; left: 35%; transform: rotate(-35deg); background: #ffd93d; }
+    .cake-layer-top .sprinkle:nth-child(5) { top: 50%; left: 10%; transform: rotate(20deg); background: #fff; }
+
+    .candle-wrapper {
+      position: relative;
+      order: -1;
+      margin-bottom: -2px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .candle {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(to right, #e8e8e8, #ffffff, #e8e8e8);
+      border-radius: 3px 3px 2px 2px;
+      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+      position: relative;
+      margin: 0 auto;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s;
+    }
+
+    .candle-stripe {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: #ff6b9d;
+      border-radius: 2px;
+      left: 0;
+    }
+
+    .candle-stripe:nth-child(1) { top: 8px; }
+    .candle-stripe:nth-child(2) { top: 18px; }
+    .candle-stripe:nth-child(3) { top: 28px; }
+
+    .wick {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #333;
+      border-radius: 1px;
+      z-index: 5;
+    }
+
+    .flame-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin-bottom: -4px;
+      z-index: 20;
+      order: -2;
+      transition: all 0.5s;
+    }
+
+    .flame-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, rgba(255, 200, 100, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: glowPulse 1.5s infinite alternate;
+      z-index: 1;
+      transition: all 0.5s;
+    }
+
+    @keyframes glowPulse {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+      100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0.7; }
+    }
+
+    .flame {
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 30% 30%, #fff9c4 10%, #ffb300 40%, #ff6f00 80%, #d84315 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: flameFlicker 0.25s infinite alternate;
+      box-shadow: 0 0 30px #ffaa00, 0 0 60px #ff6600, 0 0 90px #ff3300;
+      position: relative;
+      z-index: 2;
+      filter: blur(0.5px);
+      transition: all 0.5s;
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0.1);
+      animation: none;
+      box-shadow: none;
+    }
+
+    .flame-glow.blown-out {
+      opacity: 0;
+      transform: scale(0.1);
+      animation: none;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-4deg) translateY(0); opacity: 0.9; }
+      50% { transform: scale(1.1) rotate(0deg) translateY(-2px); opacity: 1; }
+      100% { transform: scale(0.95) rotate(4deg) translateY(-1px); opacity: 0.95; }
+    }
+
+    .countdown-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      border: 2px solid rgba(255, 59, 127, 0.3);
+      box-shadow: 0 0 60px rgba(255, 20, 100, 0.2);
+      animation: countdownPop 0.5s ease-out;
+    }
+
+    @keyframes countdownPop {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .countdown-number {
+      font-family: 'Cinzel', serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 30px #ff4f9b, 0 0 60px rgba(255, 59, 127, 0.5);
+      animation: countdownNumber 1s ease-out;
+    }
+
+    @keyframes countdownNumber {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .countdown-overlay.hidden {
+      display: none;
+    }
+
+    .knife-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .knife-container.active {
+      opacity: 1;
+      animation: knifeSwing 1.2s ease-in-out forwards;
+    }
+
+    @keyframes knifeSwing {
+      0% { transform: translate(-50%, -50%) rotate(-60deg) scale(0.5); opacity: 0; }
+      20% { transform: translate(-50%, -50%) rotate(10deg) scale(1.2); opacity: 1; }
+      40% { transform: translate(-50%, -50%) rotate(-20deg) scale(1); opacity: 1; }
+      60% { transform: translate(-50%, -50%) rotate(5deg) scale(1.1); opacity: 1; }
+      80% { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 0; }
+    }
+
+    .knife {
+      font-size: 60px;
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+      transform-origin: bottom center;
+    }
+
+    .slice-effect {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 100, 0.3) 0%, transparent 70%);
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.5s;
+    }
+
+    .slice-effect.active {
+      opacity: 1;
+      animation: slicePulse 1s ease-out forwards;
+    }
+
+    @keyframes slicePulse {
+      0% { transform: scale(0.5); opacity: 0.8; }
+      50% { transform: scale(2); opacity: 0.4; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+
+    .cut-cake-btn {
+      margin-top: 15px;
+      padding: 12px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4f9b, #d42a6b);
+      color: white;
+      transition: 0.3s;
+      box-shadow: 0 0 30px rgba(255, 59, 127, 0.3);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .cut-cake-btn:hover:not(:disabled) {
+      transform: scale(1.05);
+      box-shadow: 0 0 50px rgba(255, 59, 127, 0.5);
+    }
+
+    .cut-cake-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn-group button {
+      padding: 14px 28px;
+      font-size: 17px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4f9b, #d42a6b);
+      color: white;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(255, 59, 127, 0.2);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      min-width: 120px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .btn-group button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(255, 59, 127, 0.4);
+      background: linear-gradient(135deg, #ff6baf, #ff4f9b);
+    }
+
+    .balloons {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .balloons span {
+      position: absolute;
+      bottom: -120px;
+      width: 65px;
+      height: 85px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: float 16s linear infinite;
+      opacity: 0.6;
+      box-shadow: inset -6px -6px 12px rgba(0,0,0,0.2);
+    }
+    .balloons span::after {
+      content: '';
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 28px;
+      background: rgba(255,255,255,0.2);
+    }
+    .balloons span:nth-child(1) { left: 4%; animation-delay: 0s; background: #ff4f7a; }
+    .balloons span:nth-child(2) { left: 16%; animation-delay: 2s; background: #ff6b9d; }
+    .balloons span:nth-child(3) { left: 28%; animation-delay: 4s; background: #ff3f7a; }
+    .balloons span:nth-child(4) { left: 42%; animation-delay: 6s; background: #ff5f8f; }
+    .balloons span:nth-child(5) { left: 56%; animation-delay: 8s; background: #ff8eb5; }
+    .balloons span:nth-child(6) { left: 68%; animation-delay: 10s; background: #ff4f8b; }
+    .balloons span:nth-child(7) { left: 80%; animation-delay: 12s; background: #ff7fb0; }
+    .balloons span:nth-child(8) { left: 92%; animation-delay: 14s; background: #ff5f9f; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      100% { transform: translateY(-130vh) rotate(15deg) scale(0.9); }
+    }
+
+    #heartsContainer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    #heartsContainer span {
+      position: absolute;
+      bottom: -20px;
+      animation: heartFly 6s linear forwards;
+      font-size: 30px;
+      opacity: 0.7;
+      filter: drop-shadow(0 0 8px rgba(255, 59, 127, 0.3));
+      user-select: none;
+    }
+    @keyframes heartFly {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-120vh) scale(1.5) rotate(20deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .countdown-title { font-size: 32px; }
+      .countdown-timer-wrapper { padding: 30px 20px; min-width: 200px; }
+      #countdownDisplay { font-size: 28px; min-width: auto; letter-spacing: 2px; }
+      .countdown-subtitle { font-size: 14px; margin-bottom: 25px; }
+      
+      #welcomePage h1 { font-size: 50px; }
+      #welcomePage h2 { font-size: 28px; }
+      .birthday-card h1 { font-size: 36px; }
+      .birthday-card h2 { font-size: 20px; }
+      .letter { font-size: 15px; max-height: 300px; }
+      .carousel-slides { height: 300px; }
+      .wish-glow { font-size: 38px; }
+      .cake { transform: scale(0.7); }
+      .banner-area { aspect-ratio: 16 / 5; }
+      .banner-placeholder-text { font-size: 14px; white-space: normal; padding: 8px 16px; }
+      .countdown-number { font-size: 48px; }
+      .countdown-overlay { width: 100px; height: 100px; }
+      .memories-text { max-height: 400px; }
+      .wish-text { max-height: 400px; }
+    }
+
+    .sparkle-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 100, 150, 0.03) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(255, 50, 120, 0.03) 0%, transparent 50%);
+    }
+
+    .editable-text {
+      outline: none;
+      min-height: 60px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: rgba(252, 228, 236, 0.9);
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      resize: vertical;
+    }
+    .editable-text:focus {
+      border-bottom: 2px solid #ff4f9b;
+    }
+    .editable-text::placeholder {
+      color: rgba(255,255,255,0.2);
+      font-style: italic;
+    }
+
+    .cake-section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cake-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .final-message {
+      font-family: 'Great Vibes', cursive;
+      font-size: 24px;
+      color: #ff6b9d;
+      margin-top: 10px;
+      text-shadow: 0 0 20px rgba(255, 59, 127, 0.2);
+    }
+
+    .surprise-btn-wrapper {
+      text-align: center;
+      margin: 20px 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     ★★★  COUNTDOWN WELCOME SCREEN  ★★★
+     ============================================================ -->
+<div id="countdownScreen">
+  <div class="countdown-particle" style="width:60px;height:60px;top:10%;left:5%;animation-delay:0s;"></div>
+  <div class="countdown-particle" style="width:40px;height:40px;top:15%;right:8%;animation-delay:2s;"></div>
+  <div class="countdown-particle" style="width:80px;height:80px;bottom:20%;left:10%;animation-delay:4s;"></div>
+  <div class="countdown-particle" style="width:50px;height:50px;bottom:30%;right:5%;animation-delay:1s;"></div>
+  
+  <div class="countdown-content">
+    <div class="countdown-title">Happy Birthday</div>
+    <div class="countdown-subtitle">✦ MINNIE ✦</div>
+    
+    <div class="countdown-timer-wrapper">
+      <div id="countdownDisplay">Loading...</div>
+      <div class="countdown-label">⌛ Counting Down to the Big Day</div>
+    </div>
+    
+    <div class="countdown-loader">
+      <div class="countdown-loader-bar" id="countdownLoaderBar"></div>
+    </div>
+    
+    <div class="countdown-hearts">❤️ ❤️ ❤️</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ★★★  MAIN WEBSITE  ★★★
+     ============================================================ -->
+<div id="mainWebsite">
+  <div class="background"></div>
+  <div class="sparkle-overlay"></div>
+
+  <div class="balloons">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div id="heartsContainer"></div>
+
+  <!-- ==================== PAGE 1: WELCOME ==================== -->
+  <section class="page page-active" id="welcomePage">
+    <h2>🎂 Happy Birthday 🎂</h2>
+    <h1>Minnie ❤️</h1>
+
+    <div class="banner-area" id="bannerArea">
+      <span class="banner-placeholder-text">✨ add banner image URL ✨</span>
+      <span class="upload-hint">🖼️ separate banner</span>
+    </div>
+
+    <p>
+      Every moment with you is special.<br>
+      Today is your beautiful day.<br>
+      I made this little surprise only for you.<br>
+      I hope this brings a smile to your face.
+    </p>
+    <button class="btn-primary" id="goToGiftBtn">✨ Next Surprise ➜</button>
+  </section>
+
+  <!-- ==================== PAGE 2: GIFT ==================== -->
+  <section class="page" id="giftPage">
+    <div class="gift-box">
+      <div class="gift-lid"></div>
+      <div class="gift-body"></div>
+    </div>
+    <div class="birthday-card">
+      <h1>🎁 Happy Birthday</h1>
+      <h2>Muhtarma Madam Shona Motu ❤️</h2>
+      <div class="letter" id="letterContent">
+        <p>
+          My Dearest Shona,<br><br>
+          Today is not just another day. Today is the day when the world became brighter because you were born.<br><br>
+          Happy Birthday to the most beautiful, kind-hearted, caring and precious person.<br><br>
+          You deserve endless happiness, beautiful smiles, unlimited success and every dream you wish for.<br><br>
+          May Allah always protect you, bless your life with peace, health, love and endless happiness.<br><br>
+          Thank you for existing.<br>
+          Thank you for making every moment beautiful.<br><br>
+          This small surprise website was made only for you.<br><br>
+          ❤️❤️❤️
+        </p>
+        
+        <p style="color: #ffb0cb; font-family: 'Great Vibes', cursive; font-size: 20px; margin: 20px 0;">
+          ✨ Bismillah... 💖
+        </p>
+        <p>
+          Happy Birthday, Shona Madam Ji, Shazadi Bubu Muhtarma! Aaj ka din bohot hi khaas hai, kyun ke aaj us haseen shaksiyat ka din hai jis ne apni muskurahat se har lamha khoobsurat bana diya. Allah Pak Aap ki zindagi ko hamesha khushiyon, rehmaton aur kamyabiyon se bhar de. Aap ki har dua qubool ho, har khuwab poora ho aur har naya din Aap ke liye nai umeed aur nai khushi lekar aaye. Janab, Aap ki aankhen itni pyari hain ke un mein dekh kar sukoon mehsoos hota hai, Aap ki awaz itni meethi aur dilkash hai ke har lafz seedha dil tak utarta hai. Aap ki muskurahat kisi bhi udaas din ko roshan kar sakti hai aur Aap ki personality waqai bohot graceful aur khoobsurat hai. Lekin Aap ki asal khoobsurti sirf chehre mein nahi, balke Aap ke dil ki safai, Aap ki izzat dene wali aadat aur Aap ki pyari soch mein bhi hai. Allah kare Aap hamesha isi tarah muskurati rahen aur kabhi kisi gham ko apne kareeb na aane dein. Zindagi mein mushkil waqt zaroor aata hai, lekin strong log wahi hote hain jo har mushkil ke baad aur zyada mazboot ho kar ubharte hain. Janab, kabhi apne Aap par shak mat kijiyega, kyun ke Allah ne Aap ko bohot qeemti banaya hai. Aap har challenge ko face kar sakti hain, har manzil hasil kar sakti hain aur har khushi ki haqdaar hain. Hamesha apne sapnon par yaqeen rakhiye aur kabhi himmat mat hariye.
+        </p>
+        <p>
+          Shona Madam Ji, Shazadi Bubu Muhtarma, Aaj ke is khoobsurat din par meri dil se dua hai ke Allah Pak Aap ki har saans mein sukoon, har qadam mein kamyabi aur har pal mein khushi likh de. Aap ki zindagi hamesha pyar, izzat aur barkat se bhari rahe. Aap jahan bhi rahen, Allah ki hifazat hamesha Aap ke saath rahe aur koi buri nazar Aap ko kabhi na lage. Aap ka har andhera roshni mein badal jaye aur har pareshani aasani ban jaye. Yaad rakhiye, Aap bohot special hain aur duniya mein Aap jaisa koi nahi. Apni muskurahat ko kabhi khatam mat hone dijiye, kyun ke woh bohot se logon ke chehre par bhi muskurahat le aati hai. Apni qeemat ko hamesha pehchaniye, kabhi kisi ki negative baaton ko apni himmat kam na karne dijiye. Aap ek strong, intelligent, caring aur beautiful insaan hain. Har naya saal Aap ko pehle se zyada khushiyan, kamyabi, sehat aur barkat de. Dil se dua hai ke Allah Pak Aap ko lambi umar, hamesha wali sehat, bepanah khushiyan aur har woh cheez ata farmae jo Aap ke dil ki khwahish ho. Once again, Happy Birthday, Shona Madam Ji! Allah Aap ko hamesha apni hifazat mein rakhe, Ameen. 🎂❤️✨
+        </p>
+        <p style="font-style:italic; color:#ffb0cb; margin-top:20px;">
+          "Every day with you is a gift, but today we celebrate the most precious gift of all – you."<br>
+          🌸✨💖
+        </p>
+      </div>
+      <div class="btn-group">
+        <button onclick="navigateTo('welcomePage')">⬅ Back</button>
+        <button onclick="navigateTo('memoriesPage')">📸 Memories ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: MEMORIES ==================== -->
+  <section class="page" id="memoriesPage">
+    <h1 style="font-family:'Great Vibes',cursive; font-size:48px; text-shadow:0 0 30px rgba(255,59,127,0.3); color:#fff;">✨ Memories</h1>
+    <p style="font-family:'Poppins',sans-serif; font-size:18px; opacity:0.7; margin-bottom:10px; color:rgba(255,255,255,0.7);">Every moment with you is a treasure ❤️</p>
+
+    <div class="carousel-container">
+      <div class="carousel-slides" id="carouselSlides"></div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
+    <div class="memories-text">
+      <div class="editable-text" contenteditable="true" role="textbox" aria-multiline="true" placeholder="Write your memories here... 💕">
+        🌸 Our beautiful journey together — every laugh, every tear, every moment. You are my sunshine. ☀️
+      </div>
+      
+      <div style="margin-top: 20px; border-top: 1px solid rgba(255, 59, 127, 0.2); padding-top: 20px;">
+        <p style="color: #ffb0cb; font-family: 'Great Vibes', cursive; font-size: 18px; margin-bottom: 15px;">
+          💕 A Special Memory 💕
+        </p>
+        <p>
+          Aur Janab, ek baat jo shayad kabhi lafzon mein theek se bayan nahi kar saka... Mujhe hamesha sab se zyada Aap ke saath Free Fire khelna pasand tha. Shayad Aap ko kabhi meri yeh baat samajh na aayi ho, lekin mere liye game sirf game nahi tha. Mujhe maza jeetne ya rank push karne mein itna nahi aata tha jitna sirf Aap ke saath waqt guzarne mein aata tha. Chahe hum match jeet jaate ya haar jaate, mere liye sab se khoobsurat baat yeh hoti thi ke Aap mere saath hoti thin.
+        </p>
+        <p>
+          Bohot se logon ke saath game khelne ka mauqa mila, lekin jo sukoon, khushi aur apnapan Aap ke saath mehsoos hota tha, woh kabhi kisi aur ke saath nahi mila. Shayad Aap ko lagta ho ke yeh sirf ek game tha, magar mere liye har match ek khoobsurat yaad ban jata tha. Isi liye main aksar sirf Aap ka wait karta tha aur dil se chahta tha ke bas Aap ke saath hi khelun. Yeh kisi majboori ki wajah se nahi, balke is liye tha kyun ke Aap ke saath guzara hua har lamha mere liye bohot khaas tha. Bas itna hi chahta tha ke kabhi Aap meri is chhoti si baat ko samajh paayen ke mere liye game se zyada qeemti Aap ka saath tha.
+        </p>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button onclick="navigateTo('giftPage')">⬅ Back</button>
+      <button onclick="navigateTo('wishPage')">💖 Final Wish ➜</button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: FINAL WISH ==================== -->
+  <section class="page" id="wishPage">
+    <div class="wish-glow">💖 My Wish for You</div>
+
+    <div class="cake-section">
+      <div class="cake-container" id="cakeContainer">
+        <div class="cake">
+          <div class="countdown-overlay" id="countdownOverlay">
+            <span class="countdown-number" id="countdownNumber">5</span>
+          </div>
+
+          <div class="flame-wrapper" id="flameWrapper">
+            <div class="flame-glow" id="flameGlow"></div>
+            <div class="flame" id="flame"></div>
+          </div>
+
+          <div class="candle-wrapper">
+            <div class="candle">
+              <div class="candle-stripe"></div>
+              <div class="candle-stripe"></div>
+              <div class="candle-stripe"></div>
+              <div class="wick"></div>
+            </div>
+          </div>
+
+          <div class="cake-layer-top">
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+          </div>
+
+          <div class="cream-top"></div>
+
+          <div class="cake-layer-middle">
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+          </div>
+
+          <div class="cream-bottom"></div>
+
+          <div class="cake-layer-bottom" id="cakeBottom">
+            <div class="frosting-drip">
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+            </div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+            <div class="sprinkle"></div>
+          </div>
+
+          <div class="plate"></div>
+
+          <div class="knife-container" id="knifeContainer">
+            <div class="knife">🔪</div>
+          </div>
+
+          <div class="slice-effect" id="sliceEffect"></div>
+        </div>
+      </div>
+
+      <div class="cake-actions">
+        <button class="cut-cake-btn" id="cutCakeBtn">🎂 Cut Cake</button>
+      </div>
+    </div>
+
+    <div class="wish-text">
+      <p>
+        May your life be filled with endless joy, boundless love, and every dream you hold close to your heart.<br><br>
+        You are the most precious person I know, and I pray that Allah showers you with His choicest blessings.<br><br>
+        Stay as beautiful, as kind, and as radiant as you are today — and always.<br><br>
+        <span style="font-size:28px; display:inline-block; margin-top:10px;">❤️</span>
+      </p>
+      
+      <div style="margin-top: 30px; border-top: 1px solid rgba(255, 59, 127, 0.2); padding-top: 25px;">
+        <p style="color: #ffb0cb; font-family: 'Great Vibes', cursive; font-size: 22px;">
+          🎂✨ Cake cut ho gaya, lekin meri dil se nikalne wali duayein aur wishes kabhi khatam nahi hongi.
+        </p>
+        <p>
+          Shona Madam Ji, Shazadi Bubu Muhtarma, ek baar phir se dil ki gehraiyon se Happy Birthday! Allah Pak kare Aap ki zindagi ka har naya saal pichle saal se zyada haseen, zyada khushgawar aur zyada barkat wala ho. Aaj Aap ke chehre ki muskurahat hamesha isi tarah qaim rahe, kyun ke Aap ki muskurahat waqai bohot khoobsurat hai aur us mein ek alag hi sukoon chhupa hua hai. Dil se dua hai ke Aap ki aankhon mein kabhi aansu na aayen, siwaye un aansuon ke jo sirf khushi ki wajah se hon.
+        </p>
+        <p>
+          Janab, zindagi hamesha ek jaisi nahi rehti. Kabhi khushi aati hai aur kabhi imtehan, lekin mujhe yaqeen hai ke Aap har mushkil ka bohot himmat se muqabla karengi. Kabhi apni qeemat ko kam mat samajhiye, kyun ke Aap Allah ki bohot pyari takhleeq hain. Aap mein bohot salahiyat hai, bohot himmat hai aur bohot roshan mustaqbil chhupa hua hai. Bas hamesha apne Rabb par bharosa rakhiye aur muskurate hue aage barhti rahiye.
+        </p>
+        <p>
+          Meri dua hai ke Allah Pak Aap ke har qadam mein kamyabi likh de, har dua qubool farma de, har pareshani ko aasani mein badal de aur har gham ko khushi se tabdeel kar de. Aap ko hamesha sachche aur mohabbat karne wale log milen jo Aap ki izzat karein, Aap ki qadar karein aur Aap ki muskurahat ki wajah banen.
+        </p>
+        <p>
+          Aaj ka din sirf Aap ka din hai. Is din ko hamesha pyari yaadon ke saath yaad rakhiye. Hamesha isi tarah muskurati rahiye, apne sapnon ka peecha karti rahiye aur kabhi kisi ki wajah se apni khushi qurban mat kijiye. Aap ki khushi hi Aap ki sab se badi taqat hai.
+        </p>
+        <p>
+          Aakhir mein bas itna kehna chahta hoon ke Allah Pak Aap ko lambi umar, achi sehat, bepanah khushiyan, sukoon, izzat, kamyabi aur har woh cheez ata farmaye jo Aap ke dil ki nek khwahish ho. Har naya din Aap ke liye ek nayi umeed, nayi muskurahat aur nayi khushi lekar aaye.
+        </p>
+        <p style="color: #ff6b9d; font-family: 'Great Vibes', cursive; font-size: 22px; margin-top: 20px;">
+          Once again... Happy Birthday, Shona Madam Ji, Shazadi Bubu Muhtarma! 🎉🎂💖 Allah Pak Aap ko hamesha apni hifazat mein rakhe, Ameen. Aur dua hai ke Aap ki zindagi ka har agla birthday aaj se bhi zyada khoobsurat, zyada yaadgaar aur zyada khushiyon se bhara ho.
+        </p>
+        
+        <div style="margin-top: 25px; padding: 15px; background: rgba(255, 59, 127, 0.08); border-radius: 15px; border-left: 3px solid #ff4f9b;">
+          <p style="color: #ff8eb5; font-size: 16px; line-height: 2;">
+            <span style="font-size: 20px;">💔</span> Last message for youuu🥺💔<br>
+            motto mera bachaww merey zindagii merey bath suno or soch samaj karna jo bhii karna howa bachaw i know ap merey sey bhut payar krtey hn merey jann mein janta hun apko mera bachaww dil naii hein apko chornii ka liken shayed abb waqtt agaya hnn mera koii maqsad naii tha apko takleef dene ka ager merey wajha sey koi takleef hoi hu toh maaf karna mujhyy merey jann mein ja raha hu apky lia respect or payar wahe rahega humesha merey dil mein ap deserve karti hn sab set behtareen har woh kushii jo tum chati hun mein dua karonga ka apky zindagi mein jo bhii aye apko mujhsey zayda samjhyy apna khayal rakhna humesha.<br>
+            <span style="font-size: 20px;">🫠👥😭</span> allah hafiz motto💔😭 lastt timeee i lovee youuu bachawwww 🫠👥😭
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:40px; margin:6px 0;">🎉🎂</div>
+    <div class="btn-group">
+      <button onclick="navigateTo('memoriesPage')">⬅ Memories</button>
+      <button onclick="navigateTo('welcomePage')">🏠 Home</button>
+    </div>
+    <p style="font-family:'Poppins',sans-serif; font-size:14px; opacity:0.4; margin-top:20px; color:rgba(255,255,255,0.5);">Made with all my love ❤️</p>
+  </section>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ============================================================
+    // ★★★  NEW COUNTDOWN TIMER - Counts to Oct 15, 2026  ★★★
+    // ============================================================
+    const unlockTime = new Date("2026-10-15T00:00:00").getTime();
+    
+    const countdownDisplay = document.getElementById('countdownDisplay');
+    const countdownScreen = document.getElementById('countdownScreen');
+    const mainWebsite = document.getElementById('mainWebsite');
+    const loaderBar = document.getElementById('countdownLoaderBar');
+
+    // Check if already unlocked
+    if (localStorage.getItem("birthdayUnlocked") === "true") {
+      countdownScreen.classList.add('hidden');
+      mainWebsite.classList.add('visible');
+      setTimeout(() => {
+        startHearts();
+        initCarousel();
+        loadBannerImage();
+      }, 500);
+    } else {
+      function updateTimer() {
+        const now = new Date().getTime();
+        const distance = unlockTime - now;
+
+        if (distance <= 0) {
+          // Unlock forever
+          localStorage.setItem("birthdayUnlocked", "true");
+          
+          countdownScreen.classList.add('hidden');
+          mainWebsite.classList.add('visible');
+          
+          clearInterval(timer);
+          
+          setTimeout(() => {
+            startHearts();
+            initCarousel();
+            loadBannerImage();
+          }, 500);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownDisplay.innerHTML = 
+          `${days} Days : ${hours} Hours : ${minutes} Minutes : ${seconds} Seconds`;
+        
+        // Update loader bar (progress toward the date)
+        const totalTime = new Date("2026-10-15T00:00:00").getTime() - new Date("2026-01-01T00:00:00").getTime();
+        const elapsed = now - new Date("2026-01-01T00:00:00").getTime();
+        const progress = Math.min((elapsed / totalTime) * 100, 100);
+        loaderBar.style.width = `${progress}%`;
+        
+        // Add subtle animation on time change
+        countdownDisplay.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          countdownDisplay.style.transform = 'scale(1)';
+        }, 100);
+      }
+
+      updateTimer();
+      const timer = setInterval(updateTimer, 1000);
+    }
+
+    // ============================================================
+    // ★★★  IMAGE CONFIGURATION  ★★★
+    // ============================================================
+    const IMAGE_CONFIG = {
+      banner: "https://i.ibb.co/zWQnFmyb/Free-Fire-07-04-2026-01-34-54.jpg",
+      carousel: [
+        "https://i.ibb.co/zWQnFmyb/Free-Fire-07-04-2026-01-34-54.jpg",
+        "https://i.ibb.co/1JpCjwrT/Free-Fire-07-04-2026-01-34-41.jpg",
+        "https://i.ibb.co/x8BP3nqM/Free-Fire-07-04-2026-01-34-28.jpg",
+        "https://i.ibb.co/q3Jwp3dV/Free-Fire-07-04-2026-01-34-07.jpg",
+        "https://i.ibb.co/nq3N3vPy/Free-Fire-07-04-2026-01-33-51.jpg",
+        "https://i.ibb.co/b87zmy3/Free-Fire-07-04-2026-01-33-41.jpg",
+        "https://i.ibb.co/Swgr7P0L/01ad806c-89f0-4958-bf78-8c0ac06c75f3.jpg",
+        "https://i.ibb.co/0p4Mn7vf/9898d60a-a429-4dfa-88da-bb44ad3a5cdd.jpg",
+        "https://i.ibb.co/35FTRCrx/ab091817-6d4b-476a-87ac-b66bea45844e.jpg",
+        "https://i.ibb.co/27L7g0hJ/6dccd91c-2309-4aef-a3fd-4c75277f38d2.jpg",
+        "https://i.ibb.co/XkCW4DNs/648bba40-1d52-4cc1-84e7-70f71e14d8e8.jpg",
+        "https://i.ibb.co/Kx6wDzvh/9c331f0f-7b47-4207-a004-89d91e1beccf.jpg",
+        "https://i.ibb.co/8DBVTSrW/images.jpg"
+      ]
+    };
+
+    // ============================================================
+    // ★★★  NAVIGATION  ★★★
+    // ============================================================
+    window.navigateTo = function(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('page-active'));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('page-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageId === 'memoriesPage') initCarousel();
+      if (pageId === 'wishPage') {
+        setTimeout(() => {
+          startCakeCountdown();
+        }, 500);
+      }
+    };
+
+    document.getElementById('goToGiftBtn').addEventListener('click', function() {
+      navigateTo('giftPage');
+    });
+
+    // ============================================================
+    // ★★★  BANNER IMAGE  ★★★
+    // ============================================================
+    function loadBannerImage() {
+      const bannerArea = document.getElementById('bannerArea');
+      const imageUrl = IMAGE_CONFIG.banner;
+      
+      if (imageUrl && imageUrl.trim() !== '') {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = function() {
+          bannerArea.innerHTML = '';
+          const imgElement = document.createElement('img');
+          imgElement.src = imageUrl;
+          imgElement.alt = 'Banner Image';
+          bannerArea.appendChild(imgElement);
+          const hint = document.createElement('span');
+          hint.className = 'upload-hint';
+          hint.textContent = '🖼️ banner loaded';
+          bannerArea.appendChild(hint);
+        };
+        img.onerror = function() {
+          bannerArea.innerHTML = `
+            <span class="banner-placeholder-text">⚠️ image loading failed</span>
+            <span class="upload-hint">🖼️ check URL</span>
+          `;
+        };
+        img.src = imageUrl;
+      }
+    }
+
+    // ============================================================
+    // ★★★  CAROUSEL  ★★★
+    // ============================================================
+    let carouselInterval = null;
+    let currentSlide = 0;
+    const totalSlides = 13;
+
+    function initCarousel() {
+      const slidesContainer = document.getElementById('carouselSlides');
+      const dotsContainer = document.getElementById('carouselDots');
+      if (!slidesContainer) return;
+
+      slidesContainer.innerHTML = '';
+      dotsContainer.innerHTML = '';
+
+      const carouselImages = IMAGE_CONFIG.carousel;
+
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        const slot = document.createElement('div');
+        slot.className = 'image-slot';
+        
+        const imageUrl = carouselImages[i] || '';
+        
+        if (imageUrl && imageUrl.trim() !== '') {
+          const img = document.createElement('img');
+          img.crossOrigin = "anonymous";
+          img.src = imageUrl;
+          img.alt = `Memory ${i+1}`;
+          img.onerror = function() {
+            slot.innerHTML = `
+              <span style="font-size:48px; opacity:0.2;">🖼️</span>
+              <span class="slot-label">Image ${i+1}</span>
+            `;
+          };
+          slot.appendChild(img);
+        } else {
+          slot.innerHTML = `
+            <span style="font-size:48px; opacity:0.2;">🖼️</span>
+            <span class="slot-label">Image ${i+1}</span>
+          `;
+        }
+        
+        slide.appendChild(slot);
+        slidesContainer.appendChild(slide);
+      }
+
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('span');
+        dot.dataset.index = i;
+        dot.addEventListener('click', function() {
+          goToSlide(parseInt(this.dataset.index));
+        });
+        dotsContainer.appendChild(dot);
+      }
+
+      goToSlide(0);
+      if (carouselInterval) clearInterval(carouselInterval);
+      carouselInterval = setInterval(() => {
+        goToSlide((currentSlide + 1) % totalSlides);
+      }, 3500);
+    }
+
+    function goToSlide(index) {
+      const slidesContainer = document.getElementById('carouselSlides');
+      const dots = document.querySelectorAll('#carouselDots span');
+      if (!slidesContainer) return;
+      currentSlide = index;
+      slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    // ============================================================
+    // ★★★  HEARTS  ★★★
+    // ============================================================
+    const heartsContainer = document.getElementById('heartsContainer');
+    let heartInterval = null;
+
+    function startHearts() {
+      if (heartInterval) clearInterval(heartInterval);
+      if (heartsContainer) {
+        if (heartsContainer.children.length > 30) heartsContainer.innerHTML = '';
+        heartInterval = setInterval(() => {
+          if (!heartsContainer) return;
+          const heart = document.createElement('span');
+          heart.innerHTML = '❤️';
+          const size = 18 + Math.random() * 32;
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.fontSize = size + 'px';
+          heart.style.bottom = '-20px';
+          heart.style.animation = 'heartFly 6s linear forwards';
+          heartsContainer.appendChild(heart);
+          setTimeout(() => { if (heart.parentNode) heart.remove(); }, 6500);
+        }, 650);
+      }
+    }
+
+    // ============================================================
+    // ★★★  CAKE INTERACTIVE FEATURES  ★★★
+    // ============================================================
+    let countdownTimer = null;
+    let countdownValue = 5;
+    let isCandleBlown = false;
+    let isCakeCut = false;
+
+    function startCakeCountdown() {
+      const overlay = document.getElementById('countdownOverlay');
+      const numberDisplay = document.getElementById('countdownNumber');
+      
+      countdownValue = 5;
+      isCandleBlown = false;
+      isCakeCut = false;
+      document.getElementById('cutCakeBtn').disabled = false;
+      document.getElementById('cutCakeBtn').textContent = '🎂 Cut Cake';
+      
+      const flame = document.getElementById('flame');
+      const glow = document.getElementById('flameGlow');
+      flame.classList.remove('blown-out');
+      glow.classList.remove('blown-out');
+      
+      overlay.classList.remove('hidden');
+      numberDisplay.textContent = countdownValue;
+      
+      if (countdownTimer) clearInterval(countdownTimer);
+      
+      countdownTimer = setInterval(() => {
+        countdownValue--;
+        if (countdownValue > 0) {
+          numberDisplay.textContent = countdownValue;
+          numberDisplay.style.animation = 'none';
+          setTimeout(() => {
+            numberDisplay.style.animation = 'countdownNumber 1s ease-out';
+          }, 10);
+        } else {
+          clearInterval(countdownTimer);
+          overlay.classList.add('hidden');
+          blowOutCandle();
+        }
+      }, 1000);
+    }
+
+    function blowOutCandle() {
+      isCandleBlown = true;
+      const flame = document.getElementById('flame');
+      const glow = document.getElementById('flameGlow');
+      
+      flame.classList.add('blown-out');
+      glow.classList.add('blown-out');
+      createSparkles();
+    }
+
+    function createSparkles() {
+      const container = document.getElementById('cakeContainer');
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.textContent = '✨';
+        sparkle.style.position = 'absolute';
+        sparkle.style.left = (Math.random() * 100) + '%';
+        sparkle.style.top = (Math.random() * 100) + '%';
+        sparkle.style.fontSize = (15 + Math.random() * 25) + 'px';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.zIndex = '60';
+        sparkle.style.animation = `sparkleFloat ${1 + Math.random()}s ease-out forwards`;
+        sparkle.style.animationDelay = Math.random() * 0.5 + 's';
+        container.appendChild(sparkle);
+        
+        setTimeout(() => {
+          if (sparkle.parentNode) sparkle.remove();
+        }, 2000);
+      }
+    }
+
+    const sparkleStyle = document.createElement('style');
+    sparkleStyle.textContent = `
+      @keyframes sparkleFloat {
+        0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; }
+        50% { transform: translateY(-50px) scale(1.5) rotate(180deg); opacity: 1; }
+        100% { transform: translateY(-100px) scale(0.5) rotate(360deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(sparkleStyle);
+
+    function cutCake() {
+      if (isCakeCut || !isCandleBlown) {
+        if (!isCandleBlown) {
+          alert('🎂 Wait for the candle to blow out first!');
+        }
+        return;
+      }
+      
+      isCakeCut = true;
+      const btn = document.getElementById('cutCakeBtn');
+      btn.disabled = true;
+      btn.textContent = '🔪 Cutting...';
+      
+      const knifeContainer = document.getElementById('knifeContainer');
+      knifeContainer.classList.remove('active');
+      void knifeContainer.offsetWidth;
+      knifeContainer.classList.add('active');
+      
+      const sliceEffect = document.getElementById('sliceEffect');
+      sliceEffect.classList.remove('active');
+      void sliceEffect.offsetWidth;
+      sliceEffect.classList.add('active');
+      
+      setTimeout(() => {
+        const cakeBottom = document.getElementById('cakeBottom');
+        const slice = document.createElement('div');
+        slice.style.cssText = `
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 30%;
+          height: 100%;
+          background: linear-gradient(to right, rgba(255,200,150,0.2), rgba(255,150,100,0.05));
+          border-radius: 0 8px 12px 0;
+          transform: scaleX(0);
+          transform-origin: right center;
+          animation: sliceReveal 1s ease-out forwards;
+          z-index: 5;
+        `;
+        cakeBottom.appendChild(slice);
+        
+        const piece = document.createElement('div');
+        piece.textContent = '🍰';
+        piece.style.cssText = `
+          position: absolute;
+          right: 10%;
+          top: -30px;
+          font-size: 40px;
+          z-index: 60;
+          animation: pieceFly 1.5s ease-out forwards;
+          pointer-events: none;
+        `;
+        cakeBottom.parentNode.appendChild(piece);
+        
+        setTimeout(() => {
+          btn.textContent = '✅ Cake Cut! 🎉';
+        }, 500);
+      }, 600);
+    }
+
+    const sliceStyle = document.createElement('style');
+    sliceStyle.textContent = `
+      @keyframes sliceReveal {
+        0% { transform: scaleX(0); opacity: 0; }
+        100% { transform: scaleX(1); opacity: 1; }
+      }
+      @keyframes pieceFly {
+        0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+        30% { transform: translateY(-40px) scale(1.2) rotate(-10deg); opacity: 1; }
+        100% { transform: translateY(-80px) scale(0.8) rotate(20deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(sliceStyle);
+
+    document.getElementById('cutCakeBtn').addEventListener('click', cutCake);
+
+    // ============================================================
+    // ★★★  OBSERVER FOR WISH PAGE  ★★★
+    // ============================================================
+    const wishPage = document.getElementById('wishPage');
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+          const target = mutation.target;
+          if (target.id === 'wishPage' && target.classList.contains('page-active')) {
+            setTimeout(() => {
+              startCakeCountdown();
+            }, 500);
+          }
+        }
+      });
+    });
+    observer.observe(wishPage, { attributes: true });
+
+    // ============================================================
+    // ★★★  INIT  ★★★
+    // ============================================================
+    window.addEventListener('load', function() {
+      // Only run these if already visible or will be visible soon
+      setTimeout(() => {
+        if (mainWebsite.classList.contains('visible')) {
+          startHearts();
+          loadBannerImage();
+          initCarousel();
+        }
+      }, 1000);
+    });
+
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden && mainWebsite.classList.contains('visible')) {
+        startHearts();
+      }
+    });
+
+    console.log('🎂 Happy Birthday Minnie! ❤️');
+    console.log('📸 All images loaded from URLs');
+    console.log('⏰ Countdown to October 15, 2026');
+    console.log('✅ Timer replaced with new countdown timer');
+  })();
+</script>
+
+</body>
+</html>
